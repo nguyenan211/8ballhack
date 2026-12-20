@@ -1,0 +1,8 @@
+Package: com.he.8ballhack
+Name: 8BallHack
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: Simple 8 Ball Pool hack
+Author: He
+Section: Tweaks
+Depends: mobilesubstrate
