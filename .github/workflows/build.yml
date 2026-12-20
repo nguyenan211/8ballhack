@@ -16,7 +16,8 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y clang lld make git dpkg curl unzip xz-utils libplist-dev
+        sudo apt-get install -y clang clang++ lld make git dpkg curl unzip xz-utils libplist-dev
+        sudo ln -sf /usr/bin/ld.lld /usr/bin/ld64.lld
 
     - name: Install ldid
       run: |
