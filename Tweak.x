@@ -116,7 +116,8 @@ static float randRange(float a, float b) {
     return std::uniform_real_distribution<float>(a, b)(g_rng);
 }
 
-static std::chrono::steady_clock::time_point g_lastShot = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+static std::chrono::steady_clock::time_point g_lastShot =
+    std::chrono::steady_clock::now() - std::chrono::seconds(10);
 static const double MIN_SHOT_GAP = 4.0;
 static const float JITTER_DEG = 0.8f;
 static const float MISS_RATE = 0.10f;
@@ -131,9 +132,7 @@ static bool canShoot() {
 
 static aim::Vec applyJitter(aim::Vec dir, bool intentionalMiss) {
     float deg = randRange(-JITTER_DEG, JITTER_DEG);
-    if (intentionalMiss) {
-        deg = randRange(-15.0f, 15.0f);
-    }
+    if (intentionalMiss) deg = randRange(-15.0f, 15.0f);
     float rad = deg * 3.14159265f / 180.0f;
     float c = cosf(rad), s = sinf(rad);
     return aim::Vec(dir.x * c - dir.y * s, dir.x * s + dir.y * c);
