@@ -16,14 +16,21 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y clang lld ldid dpkg make git curl unzip
+        sudo apt-get install -y clang lld make git dpkg curl unzip xz-utils libplist-dev
+
+    - name: Install ldid
+      run: |
+        curl -L -o ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64
+        chmod +x ldid
+        sudo mv ldid /usr/local/bin/ldid
 
     - name: Setup Theos
       run: |
         git clone --recursive https://github.com/theos/theos.git $HOME/theos
         mkdir -p $HOME/theos/sdks
-        curl -L -o /tmp/sdk.zip https://github.com/theos/sdks/releases/download/2024.04/iPhoneOS16.5.sdk.zip
-        unzip -q /tmp/sdk.zip -d $HOME/theos/sdks/
+        git clone --depth 1 https://github.com/theos/sdks.git $HOME/theos/sdks_tmp
+        cp -r $HOME/theos/sdks_tmp/iPhoneOS*.sdk $HOME/theos/sdks/
+        rm -rf $HOME/theos/sdks_tmp
         echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
     - name: Build tweak
