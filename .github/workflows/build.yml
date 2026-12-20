@@ -1,0 +1,37 @@
+name: Build dylib
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-13
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup Theos
+      run: |
+        git clone --recursive https://github.com/theos/theos.git $HOME/theos
+        sudo mkdir -p /opt/theos
+        sudo mv $HOME/theos/* /opt/theos/
+        echo "THEOS=/opt/theos" >> $GITHUB_ENV
+
+    - name: Build tweak
+      run: make package
+
+    - name: Extract dylib
+      run: |
+        mkdir -p out
+        dpkg-deb -x packages/*.deb out/
+        find out -name "*.dylib" -exec cp {} ./8ballhack.dylib \;
+        ls -la 8ballhack.dylib
+
+    - name: Upload dylib
+      uses: actions/upload-artifact@v4
+      with:
+        name: 8ballhack-dylib
+        path: 8ballhack.dylib
