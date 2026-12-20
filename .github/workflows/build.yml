@@ -7,18 +7,24 @@ on:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout
       uses: actions/checkout@v4
 
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang lld ldid dpkg make git curl unzip
+
     - name: Setup Theos
       run: |
         git clone --recursive https://github.com/theos/theos.git $HOME/theos
-        sudo mkdir -p /opt/theos
-        sudo mv $HOME/theos/* /opt/theos/
-        echo "THEOS=/opt/theos" >> $GITHUB_ENV
+        mkdir -p $HOME/theos/sdks
+        curl -L -o /tmp/sdk.zip https://github.com/theos/sdks/releases/download/2024.04/iPhoneOS16.5.sdk.zip
+        unzip -q /tmp/sdk.zip -d $HOME/theos/sdks/
+        echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
     - name: Build tweak
       run: make package
