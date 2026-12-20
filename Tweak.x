@@ -2,6 +2,7 @@
 #import <objc/runtime.h>
 #import <substrate.h>
 #import <sys/sysctl.h>
+#import <sys/ptrace.h>
 #import <dlfcn.h>
 #import <chrono>
 #import <random>
